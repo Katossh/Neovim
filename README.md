@@ -24,6 +24,17 @@ The goal is a comfortable programming editor, not a terminal IDE: fast project n
 - A C compiler and `tree-sitter` CLI for Treesitter parsers.
 - `wl-clipboard` on Wayland, or an appropriate clipboard provider on X11.
 
+## System clipboard
+
+The configuration sets `clipboard=unnamedplus` in `lua/options.lua`. This makes ordinary yanks and deletes use Neovim's `+` register, so commands such as `y`, `yy`, and visual-mode `y` copy to the system clipboard without requiring an explicit `"+y` prefix.
+
+The external clipboard provider must also be installed:
+
+- **Wayland:** install `wl-clipboard`, which provides `wl-copy` and `wl-paste`. On NixOS, add `pkgs.wl-clipboard` to `environment.systemPackages`.
+- **X11:** install a provider such as `xclip` or `xsel`.
+
+After installing the provider, restart Neovim. To diagnose clipboard integration, run `:checkhealth vim.provider` and verify that the expected provider executable is available on `PATH`.
+
 ## Install
 
 Clone this repository as your Neovim configuration:
