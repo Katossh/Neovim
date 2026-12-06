@@ -95,7 +95,7 @@ The leader key is Space.
 | `K` | LSP hover documentation |
 | `<leader>rn` | Rename symbol |
 | `<leader>ca` | Code action |
-| `[d` / ` ]d` | Previous / next diagnostic |
+| `[d` / `]d` | Previous / next diagnostic |
 | `<leader>xx` | Open project diagnostics in quickfix |
 | `<leader>hp` | Preview Git hunk |
 | `<leader>hs` | Stage Git hunk |
