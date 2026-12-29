@@ -16,8 +16,10 @@ return {
     build = ":TSUpdate",
     opts = function(_, opts)
       opts.ensure_installed = {
-        "bash", "c", "cpp", "diff", "json", "lua", "luadoc", "markdown",
-        "markdown_inline", "nix", "query", "rust", "toml", "vim", "vimdoc", "yaml",
+        "bash", "c", "cpp", "css", "diff", "go", "gomod", "gosum", "gowork",
+        "html", "javascript", "json", "lua", "luadoc", "markdown",
+        "markdown_inline", "nix", "python", "query", "rust", "toml", "tsx",
+        "typescript", "vim", "vimdoc", "yaml",
       }
       opts.highlight = vim.tbl_deep_extend("force", opts.highlight or {}, { enable = true })
       opts.auto_install = false
