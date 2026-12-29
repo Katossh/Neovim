@@ -21,7 +21,7 @@ The goal is a comfortable programming editor, not a terminal IDE: fast project n
 - Git.
 - A Nerd Font (JetBrainsMono Nerd Font works well).
 - `ripgrep` and `fd` for Telescope search.
-- A C compiler and `tree-sitter-cli` 0.25.x or older for the frozen Treesitter `master` branch. Do not install CLI 0.26+ with this plugin branch.
+- A C compiler and `tree-sitter-cli` 0.25.x for the frozen Treesitter `master` branch. Do not install CLI 0.26+ with this plugin branch.
 - `wl-clipboard` on Wayland, or an appropriate clipboard provider on X11.
 
 ## System clipboard
@@ -59,8 +59,6 @@ Keep the generated `lazy-lock.json` in version control after the first successfu
 
 Install these through the operating system package manager (on NixOS, through the system configuration):
 
-| Purpose | Executable |
-|---|---|
 | Language | Language server executable |
 |---|---|
 | Lua | `lua-language-server` (enabled by NvChad defaults) |
@@ -85,7 +83,7 @@ Install these through the operating system package manager (on NixOS, through th
 | JSON | `jq` |
 | JavaScript / TypeScript / YAML / Markdown | `prettier` |
 
-The Lua language server is enabled by NvChad's defaults. The other configured servers are enabled in `lua/configs/lspconfig.lua`. Missing executables simply mean that the corresponding language integration will not start.
+The Lua language server is enabled by NvChad's defaults. The other servers are enabled explicitly in `lua/configs/lspconfig.lua`. Missing executables simply mean that the corresponding language integration will not start.
 
 Formatting is manual by default; use `<leader>cf`. This avoids unexpected file rewrites on save.
 
