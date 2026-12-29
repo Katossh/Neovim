@@ -17,11 +17,11 @@ The goal is a comfortable programming editor, not a terminal IDE: fast project n
 
 ## Requirements
 
-- Neovim 0.11 or newer.
+- Neovim 0.11.3 through 0.11.x. The pinned NvChad v2.5 / Treesitter master setup is not compatible with Neovim 0.12+.
 - Git.
 - A Nerd Font (JetBrainsMono Nerd Font works well).
 - `ripgrep` and `fd` for Telescope search.
-- A C compiler and `tree-sitter` CLI for Treesitter parsers.
+- A C compiler and `tree-sitter-cli` 0.25.x or older for the frozen Treesitter `master` branch. Do not install CLI 0.26+ with this plugin branch.
 - `wl-clipboard` on Wayland, or an appropriate clipboard provider on X11.
 
 ## System clipboard
@@ -61,18 +61,29 @@ Install these through the operating system package manager (on NixOS, through th
 
 | Purpose | Executable |
 |---|---|
-| Rust language server | `rust-analyzer` |
-| Nix language server | `nixd` |
-| C/C++ language server | `clangd` |
-| Bash language server | `bash-language-server` |
-| JSON language server | `vscode-json-language-server` |
-| Lua language server | `lua-language-server` |
-| Lua formatter | `stylua` |
-| Nix formatter | `nixfmt` |
-| Rust formatter | `rustfmt` |
-| C/C++ formatter | `clang-format` |
-| Shell formatter | `shfmt` |
-| JSON formatter | `jq` |
+| Language | Language server executable |
+|---|---|
+| Lua | `lua-language-server` (enabled by NvChad defaults) |
+| Bash | `bash-language-server` |
+| Python | `basedpyright-langserver` |
+| Go | `gopls` |
+| Rust | `rust-analyzer` |
+| Nix | `nixd` |
+| C/C++ | `clangd` |
+| JSON | `vscode-json-language-server` |
+| TypeScript / JavaScript | `typescript-language-server` |
+
+| Purpose | Formatter executable |
+|---|---|
+| Lua | `stylua` |
+| Python | `ruff` |
+| Go | `gofmt` |
+| Nix | `nixfmt` |
+| Rust | `rustfmt` |
+| C/C++ | `clang-format` |
+| Shell | `shfmt` |
+| JSON | `jq` |
+| JavaScript / TypeScript / YAML / Markdown | `prettier` |
 
 The Lua language server is enabled by NvChad's defaults. The other configured servers are enabled in `lua/configs/lspconfig.lua`. Missing executables simply mean that the corresponding language integration will not start.
 
